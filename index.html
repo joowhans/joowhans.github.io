@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joowhan Sung, MD, MSc</title>
+<meta name="claude:search" content="A minimal black-and-white academic homepage for a physician-researcher, with three tabs: Home, About and Research. Home has a first-person introduction; About has a portrait, title, training, awards, selected publications and CV link; Research describes three research areas and international collaborations. Similar to a personal faculty website or academic profile page.">
+<meta name="description" content="Joowhan Sung, MD, MSc: infectious diseases physician and tuberculosis researcher at Johns Hopkins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet, formal academic page in plain black and white
+   IDEA a printed faculty profile: name, text, nothing extra
+   PICTURE the portrait on the About tab only
+   COLOUR white ground, near-black ink, one grey for secondary text
+   TYPE Inter throughout, weight contrast instead of colour
+   LAYOUT one calm reading column on every width */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e4e4e4,#2c2c2c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,4.6vw,48px);font-weight:700}
+h2{font-size:26px;font-weight:700;margin:0 0 18px}
+h3{font-size:19px;font-weight:600;margin:0 0 6px}
+p{margin:0 0 16px}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;min-height:60px;padding-block:8px}
+.home{font-weight:700;font-size:17px;text-decoration:none;margin-right:auto}
+.tabs{display:flex;gap:4px 22px}
+.tabs a{text-decoration:none;font-size:15.5px;color:var(--mute);padding:10px 0;border-bottom:2px solid transparent}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+main.wrap{padding-block:clamp(36px,6vw,72px)}
+section[hidden]{display:none}
+.hero{max-width:720px}
+.role{color:var(--mute);margin:10px 0 26px;font-size:17px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:4px;text-decoration:none;font-weight:500;font-size:15px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.block{margin-top:56px}
+.pubs{padding-left:1.4em;margin:0}
+.pubs li{padding:10px 0 10px 4px;border-bottom:1px solid var(--line)}
+.pubs .t{font-weight:600;display:block}
+.pubs .a{color:var(--mute);font-size:14.5px}
+.pubs .me{color:var(--ink);font-weight:600}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.area{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,4vw,48px);padding:28px 0;border-top:1px solid var(--line)}
+.area:last-child{border-bottom:1px solid var(--line)}
+.area p:last-child{margin:0}
+.collab{list-style:none;padding:0;margin:0 0 20px}
+.collab li{padding:12px 0;border-top:1px solid var(--line)}
+.collab li:last-child{border-bottom:1px solid var(--line)}
+.collab small{display:block;color:var(--mute);font-size:14.5px}
+.recruit{border:1px solid var(--ink);border-radius:6px;padding:20px 22px;margin-top:28px}
+.recruit p{margin:0}
+.bio{max-width:720px}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list .y{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.list small{display:block;color:var(--mute);font-size:14.5px}
+.profile{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.photo{border-radius:4px;overflow:hidden;aspect-ratio:4/5;background:var(--line)}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.profile .role{margin-bottom:0}
+@media(max-width:760px){.area{grid-template-columns:minmax(0,1fr);gap:8px}.list li{grid-template-columns:minmax(0,1fr);gap:0}.profile{grid-template-columns:minmax(0,1fr)}.photo{width:180px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="home" href="#home">Joowhan Sung, MD, MSc</a>
+    <div class="tabs">
+      <a href="#home" data-tab="home">Home</a>
+      <a href="#about" data-tab="about">About</a>
+      <a href="#research" data-tab="research">Research</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ============ HOME ============ -->
+<section data-panel="home">
+  <div class="hero">
+    <h1>Joowhan Sung, MD, MSc</h1>
+    <p class="role">Assistant Professor of Medicine, Division of Infectious Diseases<br>Johns Hopkins University School of Medicine</p>
+    <p>I am an infectious diseases physician and tuberculosis (TB) researcher at Johns Hopkins. My research focuses on how to detect TB earlier and improve care for people during and after treatment. I am particularly interested in rapid molecular diagnostics, community-based screening, and the use of artificial intelligence to interpret chest X-rays.</p>
+    <p>In addition to my research, I am committed to mentoring the next generation of researchers and clinicians. My mentees have included graduate students, medical students, medical graduates, and clinical trainees. I look forward to continuing this work and supporting my mentees as they find their own paths in research and medicine.</p>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-panel="about" hidden>
+  <div class="profile">
+    <div class="photo"><img src="headshot.jpg" alt="Portrait of Joowhan Sung" width="600" height="839"></div>
+    <div>
+      <h1>Joowhan Sung, MD, MSc</h1>
+      <p class="role">Assistant Professor of Medicine, Division of Infectious Diseases<br>Johns Hopkins University School of Medicine<br>Johns Hopkins Center for Tuberculosis Research</p>
+      <div class="links">
+        <a class="btn" href="cv.pdf">CV (PDF)</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=WcGWN4EAAAAJ&amp;hl=en">Google Scholar</a>
+      </div>
+    </div>
+  </div>
+  <div class="block"><h2>Education and training</h2><ul class="list" id="training"></ul></div>
+  <div class="block"><h2>Awards and honors</h2><ul class="list" id="awards"></ul></div>
+  <div class="block">
+    <h2>Selected publications</h2>
+    <ol class="pubs" id="pubs"></ol>
+    <p class="note">Full list on <a href="https://scholar.google.com/citations?user=WcGWN4EAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+  </div>
+</section>
+
+<!-- ============ RESEARCH ============ -->
+<section data-panel="research" hidden>
+  <h2>Research</h2>
+  <div>
+    <div class="area">
+      <h3>Tuberculosis diagnostics and case finding</h3>
+      <div>
+        <p>Tuberculosis (TB) is curable, yet more than one million people die from it worldwide each year. Many people with TB never receive a diagnosis or are diagnosed too late. My research focuses on closing this diagnostic gap. I am particularly interested in how rapid molecular tests and community-based screening can help people with TB receive a diagnosis and start treatment sooner.</p>
+      </div>
+    </div>
+    <div class="area">
+      <h3>AI implementation research and chest imaging</h3>
+      <div>
+        <p>I also study how artificial intelligence (AI) can improve health outcomes, particularly for people living in resource-limited settings with a high burden of TB. My research focuses on computer-aided detection (CAD), which uses AI to interpret chest X-rays, and how best to integrate it into TB screening programs. My broader interest is in how chest imaging can guide care across the course of TB, from diagnosis and treatment monitoring to the recognition of post-TB lung disease.</p>
+      </div>
+    </div>
+    <div class="area">
+      <h3>Mentorship</h3>
+      <div>
+        <p>I began my career in the United States as an international medical graduate and am deeply grateful to the mentors who guided me along the way. I am passionate about supporting the next generation of physicians and researchers as they find their own paths, offering the same encouragement I have received in the past.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <h2>International collaborators</h2>
+    <ul class="collab">
+      <li><a href="https://utbspwebsite.wixsite.com/u-tirc">Uganda Tuberculosis Implementation Research Consortium (U-TIRC)</a></li>
+      <li><a href="https://www.ctbgroup.org/about/">Catholic TB Study Group</a></li>
+    </ul>
+    <div class="recruit">
+      <h3>We are recruiting</h3>
+      <p>We are currently recruiting a medical student or medical school graduate based in South Korea to join a collaborative research project with the Catholic TB Study Group. <a href="https://docs.google.com/forms/d/e/1FAIpQLSc81ebS_BqxLK5QFieXm_PdkI3235AUxz5eZhinuKCS1S6lng/viewform?usp=dialog">Apply through this form</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const row=([y,t,s])=>`<li><span class="y">${y}</span><span>${t}${s?`<small>${s}</small>`:''}</span></li>`;
+
+$('training').innerHTML=[
+ ["2024","Infectious Diseases Fellowship","Johns Hopkins University School of Medicine, Baltimore, MD"],
+ ["2020","MSc in Epidemiology","London School of Hygiene and Tropical Medicine, London, UK"],
+ ["2017","Internal Medicine Residency","Albert Einstein College of Medicine / Jacobi Medical Center, Bronx, NY"],
+ ["2011","MD","Yonsei University School of Medicine, Seoul, Korea"]
+].map(row).join('');
+
+$('awards').innerHTML=[
+ ["2026","Asian Young Investigator Award","StopTB Partnership Korea"],
+ ["2026–2027","Tuberculosis Research Advancement Center (TRAC) Developmental Award","Johns Hopkins University"],
+ ["2026","W. Leigh Thompson Excellence in Clinical and Translational Research Award","Johns Hopkins University Department of Medicine"],
+ ["2025","Arthur M. Dannenberg, Jr. Research Award","Johns Hopkins University Center for Tuberculosis Research"],
+ ["2024–2029","Mentored Patient-Oriented Research Career Development Award (K23)","NIH/NIAID"],
+ ["2023","IDWeek Travel Award",""]
+].map(row).join('');
+
+const me='<span class="me">Sung J</span>';
+$('pubs').innerHTML=[
+ ["Long-term risk of tuberculosis among individuals with Xpert Ultra trace screening results in Uganda: a longitudinal follow-up study",`${me}, Nantale M, Nalutaaya A, et al.`,"Lancet Infect Dis","2026;26(2):203–212"],
+ ["Performance of universal and stratified computer-aided detection thresholds for chest x-ray-based tuberculosis screening: a cross-sectional, diagnostic accuracy study",`${me}, Kitonsa PJ, Nalutaaya A, et al.`,"Lancet Digit Health","2025;7(12):100934"],
+ ["Evidence for tuberculosis in individuals with Xpert Ultra “trace” sputum during screening of high-burden communities",`${me}, Nantale M, Nalutaaya A, et al.`,"Clin Infect Dis","2024;78(3):723–729"]
+].map(([t,a,j,y])=>`<li><span class="t">${t}</span><span class="a">${a} <i>${j}</i>. ${y}.</span></li>`).join('');
+
+/* Tabs: show one section, chosen by the #hash (works on GitHub Pages too) */
+const tabs=['home','about','research'];
+const show=()=>{
+  const h=location.hash.slice(1);
+  const cur=tabs.includes(h)?h:'home';
+  document.querySelectorAll('[data-panel]').forEach(s=>s.hidden=s.dataset.panel!==cur);
+  document.querySelectorAll('[data-tab]').forEach(a=>{if(a.dataset.tab===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  window.scrollTo(0,0);
+};
+window.addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
